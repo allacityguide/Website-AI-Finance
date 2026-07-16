@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="uk" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Finora — Корпоративний фінансовий консалтинг</title>
+  <meta name="description" content="Finora — корпоративний фінансовий консалтинг в Україні: фінансовий директор на аутсорсі, звітність за МСФЗ, оцінка, залучення інвестицій та M&A. Фінансова ясність для зростання бізнесу." />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Finora — Корпоративний фінансовий консалтинг" />
+  <meta property="og:description" content="Фінансова ясність для зростання бізнесу. CFO-рівень партнерства, МСФЗ, оцінка та залучення інвестицій." />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts (see README: self-host for production/GDPR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="dist/styles.css" />
+
+  <style>
+    /* Bespoke, self-contained animation for the hero signature curve. */
+    .curve-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .js .curve-animate .curve-line { animation: curveDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .js .curve-animate .curve-marker { opacity: 0; animation: markerIn 0.4s ease forwards; animation-delay: 2.1s; }
+    .js .curve-animate .curve-area { opacity: 0; animation: areaIn 1.2s ease forwards; animation-delay: 1.1s; }
+    @keyframes curveDraw { to { stroke-dashoffset: 0; } }
+    @keyframes markerIn { to { opacity: 1; } }
+    @keyframes areaIn { to { opacity: 1; } }
+    .marker-pulse { transform-origin: center; animation: markerPulse 2.6s ease-in-out infinite; }
+    @keyframes markerPulse { 0%,100% { r: 5; opacity: 1; } 50% { r: 8; opacity: 0.65; } }
+    @media (prefers-reduced-motion: reduce) {
+      .curve-line { stroke-dashoffset: 0 !important; animation: none !important; }
+      .curve-marker, .curve-area { opacity: 1 !important; animation: none !important; }
+      .marker-pulse { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white" data-i18n="a11y.skip">Перейти до вмісту</a>
+
+  <!-- ================= HEADER ================= -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+    <div class="container-x flex h-[72px] items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5" aria-label="Finora — home">
+        <span class="logo-mark inline-flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-emerald-400">
+          <!-- monogram mark -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15 19l3.5-4.5L21 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text text-lg font-semibold tracking-tight" data-brand>Finora</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <a href="#services" class="nav-link text-[15px]" data-i18n="nav.services">Послуги</a>
+        <a href="#audience" class="nav-link text-[15px]" data-i18n="nav.audience">Для кого</a>
+        <a href="#approach" class="nav-link text-[15px]" data-i18n="nav.approach">Підхід</a>
+        <a href="#results" class="nav-link text-[15px]" data-i18n="nav.results">Результати</a>
+        <a href="#team" class="nav-link text-[15px]" data-i18n="nav.team">Команда</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="lang-group hidden items-center rounded-lg border p-0.5 sm:inline-flex" role="group" aria-label="Language / Мова">
+          <button type="button" data-lang="uk" class="lang-btn rounded-md px-2.5 py-1 text-sm font-semibold transition-colors">UA</button>
+          <button type="button" data-lang="en" class="lang-btn rounded-md px-2.5 py-1 text-sm font-semibold transition-colors">EN</button>
+        </div>
+        <a href="#contact" class="btn-primary hidden sm:inline-flex !px-5 !py-2.5 !min-h-0" data-i18n="nav.cta">Консультація</a>
+        <button type="button" id="menu-toggle" class="icon-btn inline-flex h-11 w-11 items-center justify-center rounded-lg border lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only" data-i18n="a11y.openMenu">Відкрити меню</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden border-t border-line bg-surface lg:hidden">
+      <nav class="container-x flex flex-col gap-1 py-4" aria-label="Mobile">
+        <a href="#services" class="rounded-lg px-3 py-3 text-base font-medium text-navy-900 hover:bg-muted" data-i18n="nav.services">Послуги</a>
+        <a href="#audience" class="rounded-lg px-3 py-3 text-base font-medium text-navy-900 hover:bg-muted" data-i18n="nav.audience">Для кого</a>
+        <a href="#approach" class="rounded-lg px-3 py-3 text-base font-medium text-navy-900 hover:bg-muted" data-i18n="nav.approach">Підхід</a>
+        <a href="#results" class="rounded-lg px-3 py-3 text-base font-medium text-navy-900 hover:bg-muted" data-i18n="nav.results">Результати</a>
+        <a href="#team" class="rounded-lg px-3 py-3 text-base font-medium text-navy-900 hover:bg-muted" data-i18n="nav.team">Команда</a>
+        <div class="mt-2 flex items-center gap-3 px-3">
+          <div class="inline-flex items-center rounded-lg border border-line p-0.5">
+            <button type="button" data-lang="uk" class="lang-btn rounded-md px-3 py-1.5 text-sm font-semibold">UA</button>
+            <button type="button" data-lang="en" class="lang-btn rounded-md px-3 py-1.5 text-sm font-semibold">EN</button>
+          </div>
+          <a href="#contact" class="btn-primary flex-1 !py-2.5 !min-h-0" data-i18n="nav.cta">Консультація</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="relative overflow-hidden bg-navy-950 pt-[128px] pb-20 text-white sm:pt-[150px] lg:pb-28">
+      <div class="grid-hair-dark pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-emerald-500/10 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute left-1/2 top-0 h-px w-full max-w-container -translate-x-1/2 bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" aria-hidden="true"></div>
+
+      <div class="container-x relative">
+        <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p class="eyebrow-dark reveal" data-i18n="hero.eyebrow">Корпоративний фінансовий консалтинг · Україна</p>
+            <h1 class="reveal mt-5 text-4xl font-semibold leading-[1.06] sm:text-5xl lg:text-[3.4rem]">
+              <span data-i18n="hero.titleA">Фінансова ясність,</span>
+              <span class="text-emerald-400" data-i18n="hero.titleB">що працює на зростання</span>
+            </h1>
+            <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-slate-400" data-i18n="hero.sub">
+              Ми будуємо фінансову функцію рівня CFO для українського бізнесу — від звітності за МСФЗ до залучення інвестицій. Прозорі цифри, готові до рішень власника та ради директорів.
+            </p>
+            <div class="reveal mt-8 flex flex-wrap items-center gap-3">
+              <a href="#contact" class="btn-on-dark" data-i18n="hero.ctaPrimary">Замовити консультацію</a>
+              <a href="#services" class="btn-ghost-dark" data-i18n="hero.ctaSecondary">Наші послуги</a>
+            </div>
+            <p class="reveal mt-6 flex items-center gap-2 text-sm text-slate-500">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-i18n="hero.reassure">Перша консультація — безкоштовна · Відповідь протягом доби</span>
+            </p>
+          </div>
+
+          <!-- Signature: animated equity / growth curve -->
+          <div class="reveal">
+            <div class="curve-animate relative rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-xl backdrop-blur-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-widest text-slate-500" data-i18n="hero.card.label">Траєкторія клієнта</p>
+                  <p class="mt-1 text-2xl font-semibold text-white">EBITDA <span class="text-emerald-400">+38%</span></p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  <span data-i18n="hero.card.badge">24 місяці</span>
+                </span>
+              </div>
+
+              <svg class="mt-4 w-full" viewBox="0 0 560 240" fill="none" role="img" aria-label="Growth trajectory chart">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- gridlines -->
+                <g stroke="#334155" stroke-width="1" opacity="0.5">
+                  <line x1="0" y1="60" x2="560" y2="60"/>
+                  <line x1="0" y1="120" x2="560" y2="120"/>
+                  <line x1="0" y1="180" x2="560" y2="180"/>
+                </g>
+                <path class="curve-area" d="M8 196 C 90 188, 150 176, 210 150 S 330 150, 400 96 S 500 70, 552 40 L 552 232 L 8 232 Z" fill="url(#areaGrad)"/>
+                <path class="curve-line" pathLength="1" d="M8 196 C 90 188, 150 176, 210 150 S 330 150, 400 96 S 500 70, 552 40" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <g class="curve-marker">
+                  <circle class="marker-pulse" cx="552" cy="40" r="5" fill="#34D399"/>
+                  <circle cx="552" cy="40" r="5" fill="#34D399"/>
+                </g>
+              </svg>
+
+              <div class="mt-3 grid grid-cols-3 gap-3 border-t border-white/10 pt-4">
+                <div>
+                  <p class="text-lg font-semibold text-white">₴0 → ₴240M</p>
+                  <p class="text-[11px] text-slate-500" data-i18n="hero.card.s1">Виручка</p>
+                </div>
+                <div>
+                  <p class="text-lg font-semibold text-white">IFRS</p>
+                  <p class="text-[11px] text-slate-500" data-i18n="hero.card.s2">Звітність</p>
+                </div>
+                <div>
+                  <p class="text-lg font-semibold text-emerald-400">Series A</p>
+                  <p class="text-[11px] text-slate-500" data-i18n="hero.card.s3">Раунд закрито</p>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3 text-center text-xs text-slate-400" data-i18n="hero.card.note">Ілюстративний приклад результату клієнта</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST BAR ================= -->
+    <section aria-label="Credentials" class="border-b border-line bg-surface py-10">
+      <div class="container-x">
+        <p class="text-center text-sm font-medium text-slate-500" data-i18n="trust.title">Стандарти та експертиза, яким довіряють</p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-navy-800">
+          <span class="text-base font-semibold tracking-tight">IFRS / МСФЗ</span>
+          <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+          <span class="text-base font-semibold tracking-tight">ACCA</span>
+          <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+          <span class="text-base font-semibold tracking-tight">CFA</span>
+          <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+          <span class="text-base font-semibold tracking-tight" data-i18n="trust.big4">Big-4 alumni</span>
+          <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+          <span class="text-base font-semibold tracking-tight" data-i18n="trust.gaap">US GAAP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="py-20 lg:py-28">
+      <div class="container-x">
+        <div class="max-w-2xl reveal">
+          <p class="eyebrow" data-i18n="services.eyebrow">Послуги</p>
+          <h2 class="mt-4 text-3xl font-semibold text-navy-900 sm:text-4xl" data-i18n="services.title">Повна фінансова функція — без утримання власного департаменту</h2>
+          <p class="mt-4 text-lg text-slate-600" data-i18n="services.sub">Обирайте окремий напрям або весь контур фінансів під ключ. Ми інтегруємось у ваші процеси, а не додаємо звітів заради звітів.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="services-grid">
+          <!-- 1 -->
+          <article class="card-hover reveal">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700/10 text-emerald-700">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M6 21V9l6-4 6 4v12M10 21v-6h4v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="mt-5 text-xl font-semibold text-navy-900" data-i18n="svc.cfo.t">CFO на аутсорсі</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-600" data-i18n="svc.cfo.d">Фінансовий директор рівня enterprise на part-time: управління грошовим потоком, юніт-економіка, дашборди для власника.</p>
+          </article>
+          <!-- 2 -->
+          <article class="card-hover reveal">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700/10 text-emerald-700">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M9 12l2 2 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="mt-5 text-xl font-semibold text-navy-900" data-i18n="svc.ifrs.t">Аудит та звітність МСФЗ</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-600" data-i18n="svc.ifrs.d">Трансформація в IFRS, підготовка до аудиту та консолідація груп компаній — прозоро для банків та інвесторів.</p>
+          </article>
+          <!-- 3 -->
+          <article class="card-hover reveal">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700/10 text-emerald-700">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="mt-5 text-xl font-semibold text-navy-900" data-i18n="svc.model.t">Моделювання та оцінка</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-600" data-i18n="svc.model.d">Фінансові моделі, DCF-оцінка та сценарний аналіз, готові до захисту перед радою директорів і фондами.</p>
+          </article>
+          <!-- 4 -->
+          <article class="card-hover reveal">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700/10 text-emerald-700">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M7 8h7a3 3 0 0 1 0 6H6M17 16h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="mt-5 text-xl font-semibold text-navy-900" data-i18n="svc.ma.t">M&A та залучення інвестицій</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-600" data-i18n="svc.ma.d">Супровід угод «під ключ»: підготовка до due diligence, пошук інвесторів, структурування та переговори.</p>
+          </article>
+          <!-- 5 -->
+          <article class="card-hover reveal">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700/10 text-emerald-700">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M9 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="mt-5 text-xl font-semibold text-navy-900" data-i18n="svc.budget.t">Бюджетування та упр. облік</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-600" data-i18n="svc.budget.d">Управлінський облік, бюджети та план-факт аналіз, що показують, де бізнес заробляє, а де втрачає гроші.</p>
+          </article>
+          <!-- 6 -->
+          <article class="card-hover reveal">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700/10 text-emerald-700">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="mt-5 text-xl font-semibold text-navy-900" data-i18n="svc.tax.t">Податкове структурування</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-600" data-i18n="svc.tax.d">Легальна оптимізація податків, побудова холдингових структур і комплаєнс для українських та міжнародних груп.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AUDIENCE / PATH SELECTION ================= -->
+    <section id="audience" class="bg-navy-950 py-20 text-white lg:py-28">
+      <div class="container-x">
+        <div class="max-w-2xl reveal">
+          <p class="eyebrow-dark" data-i18n="aud.eyebrow">Для кого ми працюємо</p>
+          <h2 class="mt-4 text-3xl font-semibold sm:text-4xl" data-i18n="aud.title">Оберіть свою роль — і побачите, з чого почати</h2>
+          <p class="mt-4 text-lg text-slate-400" data-i18n="aud.sub">Ми говоримо мовою рішень кожної зі сторін — власника, фінансового керівника та інвестора.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <article class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-colors duration-200 hover:border-emerald-500/40">
+            <span class="font-mono text-sm text-emerald-400">01</span>
+            <h3 class="mt-3 text-xl font-semibold" data-i18n="aud.founder.t">Власникам та CEO</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-400" data-i18n="aud.founder.d">Ви хочете бачити реальну прибутковість і приймати рішення на цифрах, а не на інтуїції.</p>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:gap-2.5 transition-all" data-i18n="aud.founder.cta">Навести лад у фінансах →</a>
+          </article>
+          <article class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-colors duration-200 hover:border-emerald-500/40">
+            <span class="font-mono text-sm text-emerald-400">02</span>
+            <h3 class="mt-3 text-xl font-semibold" data-i18n="aud.cfo.t">CFO та фінкерівникам</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-400" data-i18n="aud.cfo.d">Вам потрібна додаткова експертиза під МСФЗ, оцінку чи угоду — без розширення штату.</p>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:gap-2.5 transition-all" data-i18n="aud.cfo.cta">Підсилити команду →</a>
+          </article>
+          <article class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-colors duration-200 hover:border-emerald-500/40">
+            <span class="font-mono text-sm text-emerald-400">03</span>
+            <h3 class="mt-3 text-xl font-semibold" data-i18n="aud.investor.t">Інвесторам та фондам</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-400" data-i18n="aud.investor.d">Потрібен незалежний due diligence та створення вартості у портфельних компаніях.</p>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:gap-2.5 transition-all" data-i18n="aud.investor.cta">Замовити due diligence →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPROACH / PROCESS ================= -->
+    <section id="approach" class="py-20 lg:py-28">
+      <div class="container-x">
+        <div class="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+          <div class="reveal">
+            <p class="eyebrow" data-i18n="proc.eyebrow">Як ми працюємо</p>
+            <h2 class="mt-4 text-3xl font-semibold text-navy-900 sm:text-4xl" data-i18n="proc.title">Чотири кроки від хаосу в цифрах до керованих фінансів</h2>
+            <p class="mt-4 text-lg text-slate-600" data-i18n="proc.sub">Прозорий процес із фіксованими результатами на кожному етапі. Ви завжди знаєте, за що платите і що отримаєте.</p>
+            <a href="#contact" class="btn-primary mt-8" data-i18n="proc.cta">Почати з діагностики</a>
+          </div>
+
+          <ol class="relative space-y-2">
+            <li class="reveal relative rounded-2xl border border-line bg-surface p-6 pl-16 shadow-sm">
+              <span class="absolute left-5 top-6 flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 font-mono text-sm font-semibold text-emerald-400">1</span>
+              <h3 class="text-lg font-semibold text-navy-900" data-i18n="proc.s1.t">Діагностика</h3>
+              <p class="mt-1.5 text-[15px] text-slate-600" data-i18n="proc.s1.d">Аудит поточного фінансового стану, звітності та процесів. Знаходимо, де «протікають» гроші.</p>
+            </li>
+            <li class="reveal relative rounded-2xl border border-line bg-surface p-6 pl-16 shadow-sm">
+              <span class="absolute left-5 top-6 flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 font-mono text-sm font-semibold text-emerald-400">2</span>
+              <h3 class="text-lg font-semibold text-navy-900" data-i18n="proc.s2.t">Дорожня карта</h3>
+              <p class="mt-1.5 text-[15px] text-slate-600" data-i18n="proc.s2.d">Пріоритезований план: звітність, моделі, бюджети чи підготовка до угоди — з термінами й метриками.</p>
+            </li>
+            <li class="reveal relative rounded-2xl border border-line bg-surface p-6 pl-16 shadow-sm">
+              <span class="absolute left-5 top-6 flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 font-mono text-sm font-semibold text-emerald-400">3</span>
+              <h3 class="text-lg font-semibold text-navy-900" data-i18n="proc.s3.t">Впровадження</h3>
+              <p class="mt-1.5 text-[15px] text-slate-600" data-i18n="proc.s3.d">Будуємо звітність, дашборди та фінансові моделі, навчаємо вашу команду користуватись ними.</p>
+            </li>
+            <li class="reveal relative rounded-2xl border border-line bg-surface p-6 pl-16 shadow-sm">
+              <span class="absolute left-5 top-6 flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 font-mono text-sm font-semibold text-emerald-400">4</span>
+              <h3 class="text-lg font-semibold text-navy-900" data-i18n="proc.s4.t">Партнерство</h3>
+              <p class="mt-1.5 text-[15px] text-slate-600" data-i18n="proc.s4.d">Щомісячний супровід на рівні CFO: контроль метрик, підтримка рішень і масштабування.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section id="results" class="border-y border-line bg-muted py-20 lg:py-24">
+      <div class="container-x">
+        <div class="max-w-2xl reveal">
+          <p class="eyebrow" data-i18n="res.eyebrow">Результати</p>
+          <h2 class="mt-4 text-3xl font-semibold text-navy-900 sm:text-4xl" data-i18n="res.title">Цифри, за якими нас запам'ятовують</h2>
+        </div>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" id="stats-grid">
+          <div class="reveal rounded-2xl border border-line bg-surface p-7">
+            <p class="font-display text-4xl font-semibold text-navy-900" data-count data-value="120" data-suffix="M+" data-prefix="$">$0</p>
+            <p class="mt-2 text-sm text-slate-600" data-i18n="res.s1">Капіталу залучено та структуровано</p>
+          </div>
+          <div class="reveal rounded-2xl border border-line bg-surface p-7">
+            <p class="font-display text-4xl font-semibold text-navy-900" data-count data-value="45" data-suffix="+">0</p>
+            <p class="mt-2 text-sm text-slate-600" data-i18n="res.s2">Переходів на звітність за МСФЗ</p>
+          </div>
+          <div class="reveal rounded-2xl border border-line bg-surface p-7">
+            <p class="font-display text-4xl font-semibold text-navy-900" data-count data-value="18" data-suffix="">0</p>
+            <p class="mt-2 text-sm text-slate-600" data-i18n="res.s3">Років медіанного досвіду команди</p>
+          </div>
+          <div class="reveal rounded-2xl border border-line bg-surface p-7">
+            <p class="font-display text-4xl font-semibold text-navy-900" data-count data-value="3" data-suffix="">0</p>
+            <p class="mt-2 text-sm text-slate-600" data-i18n="res.s4">Тижні до моделі, готової для ради</p>
+          </div>
+        </div>
+
+        <!-- testimonial -->
+        <figure class="reveal mt-10 rounded-2xl border border-line bg-surface p-8 lg:p-10">
+          <blockquote class="max-w-3xl font-display text-xl leading-relaxed text-navy-900 lg:text-2xl" data-i18n="res.quote">
+            «За квартал Finora зібрали нам управлінську звітність, якій нарешті довіряє рада директорів. Ми закрили раунд інвестицій із моделлю, яку не соромно показати міжнародному фонду.»
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-4">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-navy-900 font-semibold text-emerald-400">О.М.</span>
+            <span>
+              <span class="block font-semibold text-navy-900" data-i18n="res.author">Олександр М.</span>
+              <span class="block text-sm text-slate-500" data-i18n="res.role">CEO, виробнича група · Київ</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= TEAM / CREDENTIALS ================= -->
+    <section id="team" class="py-20 lg:py-28">
+      <div class="container-x grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="team.eyebrow">Команда</p>
+          <h2 class="mt-4 text-3xl font-semibold text-navy-900 sm:text-4xl" data-i18n="team.title">Практики, які самі проходили через угоди й аудити</h2>
+          <p class="mt-4 text-lg text-slate-600" data-i18n="team.sub">Ядро Finora — колишні CFO, аудитори Big-4 та інвестиційні аналітики. Ми не даємо теоретичних порад: кожна рекомендація перевірена реальними угодами українського та міжнародного бізнесу.</p>
+          <ul class="mt-6 space-y-3">
+            <li class="flex items-start gap-3 text-[15px] text-navy-800">
+              <svg class="mt-0.5 shrink-0 text-emerald-700" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-i18n="team.p1">Сертифікації ACCA, CFA та DipIFR</span>
+            </li>
+            <li class="flex items-start gap-3 text-[15px] text-navy-800">
+              <svg class="mt-0.5 shrink-0 text-emerald-700" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-i18n="team.p2">Досвід у Big-4 та інвестиційних фондах</span>
+            </li>
+            <li class="flex items-start gap-3 text-[15px] text-navy-800">
+              <svg class="mt-0.5 shrink-0 text-emerald-700" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+              <span data-i18n="team.p3">Угоди в IT, виробництві, агро та рітейлі</span>
+            </li>
+          </ul>
+        </div>
+        <div class="reveal grid grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+            <p class="font-display text-3xl font-semibold text-navy-900">₴3.5B+</p>
+            <p class="mt-1 text-sm text-slate-600" data-i18n="team.m1">Сукупний оборот клієнтів під супроводом</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+            <p class="font-display text-3xl font-semibold text-navy-900">7</p>
+            <p class="mt-1 text-sm text-slate-600" data-i18n="team.m2">Галузей експертизи</p>
+          </div>
+          <div class="col-span-2 rounded-2xl border border-emerald-700/20 bg-emerald-700/[0.04] p-6">
+            <p class="font-display text-xl font-semibold text-navy-900" data-i18n="team.m3t">Працюємо як частина вашої команди</p>
+            <p class="mt-1.5 text-[15px] text-slate-600" data-i18n="team.m3d">Виділений менеджер, спільний робочий простір і прозорий трекінг завдань — ви бачите прогрес щотижня.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="bg-navy-950 py-20 text-white lg:py-28">
+      <div class="container-x grid gap-14 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p class="eyebrow-dark" data-i18n="cta.eyebrow">Консультація</p>
+          <h2 class="mt-4 text-3xl font-semibold sm:text-4xl" data-i18n="cta.title">Отримайте план наведення ладу у фінансах</h2>
+          <p class="mt-4 max-w-md text-lg text-slate-400" data-i18n="cta.sub">Залиште заявку — проведемо безкоштовну 40-хвилинну діагностику й покажемо 2–3 точки зростання прибутку ще до старту співпраці.</p>
+
+          <ul class="mt-8 space-y-4 text-[15px]">
+            <li class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-emerald-400"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6l8 6 8-6M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <a href="mailto:hello@finora.ua" class="hover:text-emerald-400">hello@finora.ua</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-emerald-400"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l1 5-4 1A16 16 0 0 1 5 4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <a href="tel:+380000000000" class="hover:text-emerald-400">+380 (00) 000-00-00</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-emerald-400"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 7 11 7 11z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <span class="text-slate-400" data-i18n="cta.addr">Київ, Україна · дистанційно по всій країні</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="lead-form" novalidate class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8" aria-labelledby="form-title">
+          <h3 id="form-title" class="sr-only" data-i18n="form.title">Форма заявки</h3>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="field-label !text-slate-300" for="f-name" data-i18n="form.name">Ім'я та прізвище</label>
+              <input class="field !bg-white/5 !border-white/15 !text-white placeholder:!text-slate-500" id="f-name" name="name" type="text" autocomplete="name" required data-i18n-ph="form.namePh" placeholder="Наприклад, Олена Ковальчук" />
+              <p class="mt-1 hidden text-sm text-red-400" data-err="name" data-i18n="form.errName">Вкажіть, будь ласка, ім'я</p>
+            </div>
+            <div>
+              <label class="field-label !text-slate-300" for="f-company" data-i18n="form.company">Компанія</label>
+              <input class="field !bg-white/5 !border-white/15 !text-white placeholder:!text-slate-500" id="f-company" name="company" type="text" autocomplete="organization" data-i18n-ph="form.companyPh" placeholder="Назва компанії" />
+            </div>
+            <div>
+              <label class="field-label !text-slate-300" for="f-email" data-i18n="form.email">Email</label>
+              <input class="field !bg-white/5 !border-white/15 !text-white placeholder:!text-slate-500" id="f-email" name="email" type="email" autocomplete="email" required data-i18n-ph="form.emailPh" placeholder="you@company.com" />
+              <p class="mt-1 hidden text-sm text-red-400" data-err="email" data-i18n="form.errEmail">Вкажіть коректний email</p>
+            </div>
+            <div>
+              <label class="field-label !text-slate-300" for="f-phone" data-i18n="form.phone">Телефон</label>
+              <input class="field !bg-white/5 !border-white/15 !text-white placeholder:!text-slate-500" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <label class="field-label !text-slate-300" for="f-msg" data-i18n="form.msg">Коротко про задачу</label>
+            <textarea class="field !bg-white/5 !border-white/15 !text-white placeholder:!text-slate-500 min-h-[110px] resize-y" id="f-msg" name="message" rows="4" data-i18n-ph="form.msgPh" placeholder="Наприклад: потрібна звітність за МСФЗ перед раундом інвестицій"></textarea>
+          </div>
+          <button type="submit" class="btn-on-dark mt-6 w-full" data-i18n="form.submit">Надіслати заявку</button>
+          <p class="mt-3 text-center text-xs text-slate-500" data-i18n="form.privacy">Натискаючи кнопку, ви погоджуєтесь на обробку даних для зв'язку з вами.</p>
+
+          <div id="form-success" class="mt-4 hidden items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-300" role="status">
+            <svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+            <span data-i18n="form.success">Дякуємо! Ми отримали заявку й зв'яжемось із вами протягом робочого дня.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-line bg-surface py-12">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-8 lg:flex-row">
+        <div class="max-w-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-emerald-400">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 19l3.5-4.5L21 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="text-lg font-semibold text-navy-900" data-brand>Finora</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600" data-i18n="footer.tagline">Корпоративний фінансовий консалтинг для українського бізнесу, що зростає.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div>
+            <p class="text-sm font-semibold text-navy-900" data-i18n="footer.navTitle">Навігація</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li><a href="#services" class="hover:text-emerald-700" data-i18n="nav.services">Послуги</a></li>
+              <li><a href="#audience" class="hover:text-emerald-700" data-i18n="nav.audience">Для кого</a></li>
+              <li><a href="#approach" class="hover:text-emerald-700" data-i18n="nav.approach">Підхід</a></li>
+              <li><a href="#results" class="hover:text-emerald-700" data-i18n="nav.results">Результати</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-navy-900" data-i18n="footer.contactTitle">Контакти</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li><a href="mailto:hello@finora.ua" class="hover:text-emerald-700">hello@finora.ua</a></li>
+              <li><a href="tel:+380000000000" class="hover:text-emerald-700">+380 (00) 000-00-00</a></li>
+              <li data-i18n="cta.addr">Київ, Україна</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-navy-900" data-i18n="footer.followTitle">Соцмережі</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li><a href="#" class="hover:text-emerald-700">LinkedIn</a></li>
+              <li><a href="#" class="hover:text-emerald-700">Telegram</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-sm text-slate-500 sm:flex-row sm:items-center">
+        <p>© <span data-year>2026</span> Finora. <span data-i18n="footer.rights">Усі права захищено.</span></p>
+        <p data-i18n="footer.made">Демонстраційний сайт · назва та контакти — placeholder</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Finora — base layer
+   Design tokens mirror design-system/finora/MASTER.md (Trust & Authority).
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --nav-h: 72px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Consistent, visible keyboard focus (keyboard users only) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-emerald-600 ring-offset-2 ring-offset-canvas rounded-sm;
+  }
+
+  ::selection {
+    background: rgba(16, 185, 129, 0.22);
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  /* Anchor offset so fixed nav never covers section headings */
+  section[id] {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons ---------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-[15px] font-semibold
+           transition duration-200 ease-smooth cursor-pointer select-none
+           min-h-[48px] focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-emerald-700 text-white shadow-md hover:bg-emerald-800
+           hover:-translate-y-0.5 focus-visible:ring-emerald-600 focus-visible:ring-offset-canvas;
+  }
+  .btn-on-dark {
+    @apply btn bg-emerald-500 text-navy-950 shadow-md hover:bg-emerald-400
+           hover:-translate-y-0.5 focus-visible:ring-emerald-400 focus-visible:ring-offset-navy-950;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface text-navy-900 hover:border-navy-900
+           hover:bg-muted focus-visible:ring-navy-900 focus-visible:ring-offset-canvas;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-white/20 bg-white/5 text-white hover:bg-white/10 hover:border-white/40
+           focus-visible:ring-emerald-400 focus-visible:ring-offset-navy-950;
+  }
+
+  /* Surface cards ---------------------------------------------------------- */
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-6 shadow-sm transition duration-200 ease-smooth;
+  }
+  .card-hover {
+    @apply card hover:shadow-lg hover:border-emerald-600/40;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-emerald-700;
+  }
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-emerald-400;
+  }
+
+  .link-underline {
+    @apply relative font-medium text-navy-900 transition-colors hover:text-emerald-700;
+  }
+
+  /* ---- Adaptive header: light text over the dark hero, solid on scroll ---- */
+  #site-header .brand-text { @apply text-white transition-colors duration-300; }
+  #site-header .nav-link { @apply font-medium text-slate-200 transition-colors duration-200 hover:text-white; }
+  #site-header .lang-group { @apply border-white/20 bg-white/10; }
+  #site-header .lang-btn { @apply text-slate-200; }
+  #site-header .icon-btn { @apply border-white/20 bg-white/5 text-white; }
+  #site-header .logo-mark { @apply ring-1 ring-white/15; }
+
+  #site-header.header-solid { @apply border-b bg-surface/90 shadow-sm backdrop-blur; }
+  #site-header.header-solid .brand-text { @apply text-navy-900; }
+  #site-header.header-solid .nav-link { @apply text-navy-900 hover:text-emerald-700; }
+  #site-header.header-solid .lang-group { @apply border-line bg-surface; }
+  #site-header.header-solid .lang-btn { @apply text-slate-500; }
+  #site-header.header-solid .icon-btn { @apply border-line bg-surface text-navy-900; }
+  #site-header.header-solid .logo-mark { @apply ring-0; }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-[15px] text-ink
+           placeholder:text-slate-400 transition-colors duration-200
+           focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/25;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-navy-800;
+  }
+}
+
+@layer utilities {
+  /* Scroll-reveal — inert (no motion) until the .reveal-in class is added by JS.
+     If JS is disabled, content is fully visible (opacity handled below). */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+  .no-js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  .grid-hair {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.10) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.10) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .grid-hair-dark {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
